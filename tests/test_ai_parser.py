@@ -22,7 +22,22 @@ def test_parse_reply_fields(reply, user_text, field, expected):
     assert ai_parser.parse_reply(reply, user_text)[field] == expected
 
 
-# ---------------- 第一輪：請從這裡開始加 ----------------
+# ---------------- 第一輪:請從這裡開始加 ----------------
+def test_parse_reply_all_fields_and_no_item_id():
+    """案例 1:正常回覆,四個欄位都要正確;話裡沒數字時 item_id 是 None。"""
+    result = ai_parser.parse_reply("查詢|水壺|餐廳", "我在餐廳掉了水壺")
+    assert result["action"] == "查詢"
+    assert result["category"] == "水壺"
+    assert result["location"] == "餐廳"
+    assert result["item_id"] is None
 
+
+def test_parse_reply_empty_reply_keeps_item_id():
+    """案例 2:AI 沒回覆時三個欄位都退回「未知」,但編號仍從使用者原話取得。"""
+    result = ai_parser.parse_reply("", "我要認領 3 號")
+    assert result["action"] == "未知"
+    assert result["category"] == "未知"
+    assert result["location"] == "未知"
+    assert result["item_id"] == 3
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------

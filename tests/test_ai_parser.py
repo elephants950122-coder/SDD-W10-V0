@@ -49,4 +49,4 @@ def test_parse_reply_empty_reply_keeps_item_id():
 ("沒有數字", "沒有數字"),
 ])
 def test_w12_to_halfwidth_digits(text, expected):
-assert ai_parser.to_halfwidth_digits(text) == expected
+    assert ai_parser.to_halfwidth_digits(text) == expected

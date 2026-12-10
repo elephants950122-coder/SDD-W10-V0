@@ -22,6 +22,26 @@ def test_claim(sample_db, item_id, claimer, expected_ok):
 
 
 # ---------------- 第一輪：請從這裡開始加 ----------------
+# ---------------- 第一輪：請從這裡開始加 ----------------
+def test_report_found_saved_and_searchable(db):
+    result = service.report_found(db, "水壺", "餐廳", "藍色保溫瓶")
+    assert result["ok"] is True
+    new_id = result["data"]["id"]
+    assert isinstance(new_id, int)
 
+    # 登記後應該查得到這筆
+    found = service.search(db, category="水壺")
+    ids = [it["id"] for it in found["data"]["items"]]
+    assert new_id in ids
+
+
+@pytest.mark.parametrize("length, expected_ok", [
+    (50, True),    # 剛好 50 字：在「50 字以內」，應該通過
+    (51, False),   # 51 字：超過，應該被擋
+])
+def test_report_found_description_length_boundary(db, length, expected_ok):
+    description = "字" * length
+    result = service.report_found(db, "雨傘", "圖書館", description)
+    assert result["ok"] is expected_ok
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------

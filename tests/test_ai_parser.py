@@ -41,3 +41,12 @@ def test_parse_reply_empty_reply_keeps_item_id():
     assert result["item_id"] == 3
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
+
+# ---------------- W12 第⼀輪 ----------------
+@pytest.mark.parametrize("text, expected", [
+("我要認領３號", "我要認領3號"),
+("認領１２號", "認領12號"),
+("沒有數字", "沒有數字"),
+])
+def test_w12_to_halfwidth_digits(text, expected):
+assert ai_parser.to_halfwidth_digits(text) == expected
